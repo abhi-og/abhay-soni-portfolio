@@ -2,12 +2,12 @@ import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { 
   ExternalLink, Sparkles, Activity, Pill, ShieldCheck, FileText, 
-  BookOpen, Users, Layers, Clock, X, ArrowLeft, ArrowRight, Eye
+  BookOpen, Users, Layers, Clock, X, ArrowLeft, ArrowRight, Eye,
+  MousePointer, Code2, Terminal, Gamepad2, Sliders, Timer, Cpu, ToggleLeft
 } from 'lucide-react';
 import { GithubIcon } from './icons';
 
 export function ProjectsSection() {
-  // selectedIndex: 0 = Prescripto, 1 = JEE Tracker
   const [selectedIndex, setSelectedIndex] = useState(0);
   const [isDossierOpen, setIsDossierOpen] = useState(false);
 
@@ -15,6 +15,7 @@ export function ProjectsSection() {
     {
       id: "prescripto",
       title: "Prescripto",
+      coverTitle: "Prescripto",
       subtitle: "AI CLINICAL WORKSPACE",
       fullTitle: "Prescripto — AI Clinical Workspace",
       year: "2026",
@@ -38,6 +39,7 @@ export function ProjectsSection() {
     {
       id: "jee-tracker",
       title: "JEE Daily Sheet",
+      coverTitle: "JEE Daily Sheet",
       subtitle: "PROGRESS TRACKER",
       fullTitle: "JEE Daily Sheet — Progress Tracker",
       year: "2026",
@@ -57,22 +59,108 @@ export function ProjectsSection() {
       githubUrl: "https://github.com/abhi-og/jee-tracker",
       liveUrl: "https://abhi-og.github.io/jee-tracker/student-tracker.html",
       primaryBtnText: "Live Student Tracker"
+    },
+    {
+      id: "gazemouse",
+      title: "GazeMouse",
+      coverTitle: "GazeMouse",
+      subtitle: "EYE-TRACKING CURSOR",
+      fullTitle: "GazeMouse — Hands-Free Cursor Control",
+      year: "2026",
+      badge: "Desktop App • macOS",
+      subBadge: "Computer Vision",
+      spineArt: "👁️",
+      coverImage: "https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1200&q=80",
+      tagline: "Minimalist macOS eye-tracking cursor control powered by webcam iris tracking.",
+      desc: "Hands-free desktop mouse control using a MacBook webcam, MediaPipe FaceLandmarker, PyAutoGUI, and PyQt6. Features EMA-smoothed iris tracking, selectable wink or blink-timing clicks, live permission onboarding, and a global pause hotkey.",
+      highlights: [
+        { icon: MousePointer, label: "Iris-Based Gaze Control", note: "EMA smoothing, configurable sensitivity, deadzone & one-click recenter" },
+        { icon: Eye, label: "Dual Click Modes (Wink & Blink)", note: "Left/right wink detection or double/long-blink timing with normal blink filtering" },
+        { icon: Sliders, label: "4-Step Interactive Onboarding", note: "Live macOS Camera & Accessibility checks with an in-app click tester" },
+        { icon: ShieldCheck, label: "Dashboard & Safety Failsafes", note: "Global Cmd+Shift+Space pause toggle, corner failsafe & modular OS layer" }
+      ],
+      tags: ["Python", "MediaPipe", "PyQt6", "PyAutoGUI", "Computer Vision"],
+      githubUrl: "https://github.com/abhi-og/gazemouse",
+      liveUrl: null,
+      primaryBtnText: "View on GitHub"
+    },
+    {
+      id: "codeforces-leetcode-theme",
+      title: "CF × LeetCode",
+      coverTitle: "CF LeetCode Theme",
+      subtitle: "SPLIT-SCREEN IDE THEME",
+      fullTitle: "Codeforces LeetCode Theme — Chrome Extension",
+      year: "2026",
+      badge: "Chrome Extension • MV3",
+      subBadge: "Developer Tooling",
+      spineArt: "💻",
+      coverImage: "https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=1200&q=80",
+      tagline: "Transforms Codeforces into a sleek LeetCode-style split-screen IDE.",
+      desc: "A Manifest V3 Chrome extension that redesigns Codeforces with an authentic LeetCode Dark interface, side-by-side problem/editor workspace, live contest stopwatch, sample testcase runner, and Easy/Medium/Hard difficulty mapping.",
+      highlights: [
+        { icon: Code2, label: "Dynamic Split-Screen IDE Workspace", note: "Problem statement on the left, multi-language editor & testcases on the right" },
+        { icon: Terminal, label: "1-Click Run, Test & Submit", note: "Run against sample cases, auto-save code across C++/Python/Java/Rust/Go" },
+        { icon: Timer, label: "Live Stopwatch & Rating Pills", note: "Built-in timer plus Easy / Medium / Hard pills mapped from CF ratings" },
+        { icon: ToggleLeft, label: "Authentic Dark UI & Classic Toggle", note: "Full MathJax contrast support and 1-click toggle back to Classic View" }
+      ],
+      tags: ["Chrome Extension", "Manifest V3", "JavaScript", "CSS", "UI Redesign"],
+      githubUrl: "https://github.com/abhi-og/codeforces-leetcode-theme",
+      liveUrl: null,
+      primaryBtnText: "View on GitHub"
+    },
+    {
+      id: "padplay",
+      title: "PadPlay",
+      coverTitle: "PadPlay",
+      subtitle: "GAMEPAD TO KEYBOARD",
+      fullTitle: "PadPlay — Browser Game Controller Extension",
+      year: "2026",
+      badge: "Chrome Extension • Gaming",
+      subBadge: "Gamepad API Engine",
+      spineArt: "🎮",
+      coverImage: "https://images.unsplash.com/photo-1550745165-9bc0b252726f?auto=format&fit=crop&w=1200&q=80",
+      tagline: "Play keyboard-and-mouse browser games with any USB or Bluetooth controller.",
+      desc: "A Chrome extension built on the browser Gamepad API that translates sticks, triggers, and buttons into realistic keyboard and virtual mouse inputs—complete with cross-origin game iframe injection, presets, and a live controller remapper.",
+      highlights: [
+        { icon: Gamepad2, label: "Gamepad-to-Keyboard & Mouse Engine", note: "Dispatches keydown/keyup, pointer moves, virtual cursor & click events" },
+        { icon: Layers, label: "Cross-Origin Game Iframe Support", note: "Runs across all frames (all_frames) with per-site profiles on Poki & itch.io" },
+        { icon: Sliders, label: "Built-In Presets & JSON Profiles", note: "WASD + Mouse, Platformer Arrows, Racing presets & custom export/import" },
+        { icon: Cpu, label: "Live Controller Tester & Mapper", note: "Real-time raw axis/button detector backed by Node.js unit tests" }
+      ],
+      tags: ["Chrome Extension", "Gamepad API", "JavaScript", "Manifest V3", "Node Tests"],
+      githubUrl: "https://github.com/abhi-og/PadPlay",
+      liveUrl: null,
+      primaryBtnText: "View on GitHub"
     }
   ];
 
   const selectedBook = books[selectedIndex] || books[0];
 
-  const toggleBook = () => {
-    setSelectedIndex((prev) => (prev === 0 ? 1 : 0));
+  const prevBook = () => {
+    setSelectedIndex((prev) => (prev - 1 + books.length) % books.length);
+  };
+
+  const nextBook = () => {
+    setSelectedIndex((prev) => (prev + 1) % books.length);
   };
 
   return (
-    <section id="work" className="w-full py-24 sm:py-32 px-4 sm:px-6 bg-[#F4F3EF] border-t border-b border-[#E2E0D8] scroll-mt-20 relative overflow-hidden select-none">
+    <section id="work" className="relative w-full py-28 sm:py-36 px-4 sm:px-6 bg-[#F4F3EF] scroll-mt-20 overflow-hidden select-none">
       
+      {/* Top Faded Shade / Vignette (Gentle Ambient Depth from Intro) */}
+      <div className="absolute top-0 inset-x-0 h-36 bg-gradient-to-b from-black/[0.035] via-black/[0.01] to-transparent pointer-events-none z-10" />
+
+      {/* Bottom Faded Shade & Seamless Transition towards Journey (#F5F6F3) */}
+      <div className="absolute bottom-0 inset-x-0 h-48 bg-gradient-to-b from-transparent via-[#F5F6F3]/65 to-[#F5F6F3] pointer-events-none z-10" />
+      <div className="absolute bottom-0 inset-x-0 h-28 bg-gradient-to-t from-black/[0.03] via-black/[0.01] to-transparent pointer-events-none z-10" />
+      <div className="absolute bottom-0 inset-x-0 flex justify-center pointer-events-none z-10">
+        <div className="w-full max-w-5xl h-px bg-gradient-to-r from-transparent via-[#DDDED8]/80 to-transparent" />
+      </div>
+
       {/* Editorial Header */}
-      <div className="max-w-6xl mx-auto space-y-10">
+      <div className="max-w-6xl mx-auto space-y-10 relative z-20">
         
-        <div className="border-b border-[#DDD9CE] pb-8 text-center sm:text-left">
+        <div className="border-b border-[#DDD9CE]/70 pb-8 text-center sm:text-left">
           <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-[#5A5850] mb-2">
             <Sparkles className="w-3.5 h-3.5 text-[#1C2E1E]" />
             <span>Selected Projects • Bookshelf</span>
@@ -83,21 +171,21 @@ export function ProjectsSection() {
         </div>
 
         {/* ======================================================== */}
-        {/* THE 3D BOOKSHELF ROW (CLEAN 2-BOOK EDITION)               */}
+        {/* THE 3D BOOKSHELF ROW                                     */}
         {/* ======================================================== */}
         <div className="relative py-12 flex flex-col items-center justify-center">
           
           {/* Books Row Container */}
           <div 
-            className="w-full max-w-4xl h-[440px] sm:h-[480px] flex items-center justify-center relative"
+            className="w-full max-w-5xl h-[420px] sm:h-[480px] flex items-center justify-center relative"
             style={{ perspective: '1600px' }}
           >
             {/* Horizontal Line Shelf Base */}
-            <div className="absolute bottom-6 inset-x-4 sm:inset-x-12 h-[2px] bg-[#DDD9CE]" />
-            <div className="absolute bottom-[22px] inset-x-8 sm:inset-x-16 h-4 bg-gradient-to-b from-black/8 to-transparent pointer-events-none" />
+            <div className="absolute bottom-6 inset-x-2 sm:inset-x-10 h-[2px] bg-[#DDD9CE]" />
+            <div className="absolute bottom-[22px] inset-x-6 sm:inset-x-14 h-4 bg-gradient-to-b from-black/8 to-transparent pointer-events-none" />
 
-            {/* Standing Books Row (Only Book 1 & Book 2) */}
-            <div className="relative flex items-end justify-center gap-6 sm:gap-12 z-20 pb-6 w-full">
+            {/* Standing Books Row */}
+            <div className="relative flex items-end justify-center gap-2 sm:gap-5 md:gap-7 z-20 pb-6 w-full px-8 sm:px-14">
               {books.map((book, idx) => {
                 const isSelected = selectedIndex === idx;
 
@@ -105,7 +193,7 @@ export function ProjectsSection() {
                   <div
                     key={book.id}
                     onClick={() => setSelectedIndex(idx)}
-                    className="relative cursor-pointer transition-transform duration-300"
+                    className="relative cursor-pointer transition-transform duration-300 shrink-0"
                     style={{ perspective: '1200px' }}
                   >
                     
@@ -114,21 +202,21 @@ export function ProjectsSection() {
                       <motion.div
                         whileHover={{ y: -22, rotateY: -8, scale: 1.03 }}
                         transition={{ type: "spring", stiffness: 350, damping: 25 }}
-                        className="w-[58px] sm:w-[74px] md:w-[84px] h-[310px] sm:h-[350px] md:h-[380px] rounded-t-xs rounded-b-2xs overflow-hidden shadow-xl border-l border-t border-white/20 relative"
+                        className="w-[36px] sm:w-[62px] md:w-[74px] h-[290px] sm:h-[350px] md:h-[380px] rounded-t-xs rounded-b-2xs overflow-hidden shadow-xl border-l border-t border-white/20 relative flex flex-col justify-between"
                         style={{
                           background: `linear-gradient(180deg, rgba(255,255,255,0.08) 0%, transparent 15%), linear-gradient(to bottom, #1E1C18, #110F0D)`,
                         }}
                       >
                         {/* Spine Top Artwork Emblem */}
-                        <div className="pt-4 flex flex-col items-center gap-1.5">
-                          <span className="text-base sm:text-lg opacity-90">{book.spineArt}</span>
-                          <div className="w-5 h-[1px] bg-white/20" />
+                        <div className="pt-3 sm:pt-4 flex flex-col items-center gap-1.5">
+                          <span className="text-xs sm:text-base md:text-lg opacity-90">{book.spineArt}</span>
+                          <div className="w-4 sm:w-5 h-[1px] bg-white/20" />
                         </div>
 
                         {/* Spine Vertical Title Text */}
-                        <div className="my-auto flex flex-col items-center justify-center h-[220px] sm:h-[250px]">
+                        <div className="my-auto flex flex-col items-center justify-center h-[190px] sm:h-[235px] overflow-hidden">
                           <span 
-                            className="text-xs sm:text-sm md:text-base font-bold tracking-widest text-[#E6E3DB] whitespace-nowrap uppercase font-serif"
+                            className="text-[10px] sm:text-xs md:text-sm font-bold tracking-widest text-[#E6E3DB] whitespace-nowrap uppercase font-serif"
                             style={{ 
                               writingMode: 'vertical-rl',
                               textOrientation: 'mixed',
@@ -140,19 +228,19 @@ export function ProjectsSection() {
                         </div>
 
                         {/* Spine Bottom Vintage Badge */}
-                        <div className="pb-3 flex flex-col items-center space-y-1">
-                          <div className="w-5 h-[1px] bg-white/20" />
-                          <span className="text-[8px] font-mono tracking-widest text-neutral-400 font-bold uppercase">
+                        <div className="pb-2.5 sm:pb-3 flex flex-col items-center space-y-1">
+                          <div className="w-4 sm:w-5 h-[1px] bg-white/20" />
+                          <span className="hidden sm:block text-[8px] font-mono tracking-widest text-neutral-400 font-bold uppercase">
                             ABHAY
                           </span>
-                          <span className="text-[7.5px] font-mono tracking-widest text-white/60 border border-white/20 px-1.5 py-0.5 rounded-2xs">
+                          <span className="text-[6.5px] sm:text-[7.5px] font-mono tracking-widest text-white/60 border border-white/20 px-1 sm:px-1.5 py-0.5 rounded-2xs">
                             VOL.{idx + 1}
                           </span>
                         </div>
 
                         {/* Subtle tactile shadow crease on left and right */}
-                        <div className="absolute inset-y-0 left-0 w-1.5 bg-black/40 pointer-events-none" />
-                        <div className="absolute inset-y-0 right-0 w-1.5 bg-black/30 pointer-events-none" />
+                        <div className="absolute inset-y-0 left-0 w-1 sm:w-1.5 bg-black/40 pointer-events-none" />
+                        <div className="absolute inset-y-0 right-0 w-1 sm:w-1.5 bg-black/30 pointer-events-none" />
                       </motion.div>
                     )}
 
@@ -169,7 +257,7 @@ export function ProjectsSection() {
                           z: 120 
                         }}
                         transition={{ type: "spring", stiffness: 280, damping: 22 }}
-                        className="relative w-[210px] sm:w-[260px] md:w-[290px] h-[330px] sm:h-[370px] md:h-[400px] shadow-2xl rounded-r-sm rounded-l-xs overflow-hidden border border-white/30 cursor-pointer"
+                        className="relative w-[178px] sm:w-[245px] md:w-[280px] h-[305px] sm:h-[370px] md:h-[400px] shadow-2xl rounded-r-sm rounded-l-xs overflow-hidden border border-white/30 cursor-pointer"
                         style={{
                           transformStyle: 'preserve-3d',
                           boxShadow: '25px 25px 50px rgba(0,0,0,0.35), -5px 10px 25px rgba(0,0,0,0.2)'
@@ -178,7 +266,7 @@ export function ProjectsSection() {
                         title="Click to open project dossier"
                       >
                         {/* 3D BOOK COVER (Front Face) */}
-                        <div className="w-full h-full relative bg-[#141815] text-white flex flex-col justify-between p-5 sm:p-6 overflow-hidden">
+                        <div className="w-full h-full relative bg-[#141815] text-white flex flex-col justify-between p-4 sm:p-6 overflow-hidden">
                           
                           {/* Background Artwork Image with vintage film wash */}
                           <div 
@@ -189,7 +277,7 @@ export function ProjectsSection() {
 
                           {/* Cover Top Header */}
                           <div className="relative z-10 space-y-1">
-                            <span className="text-[9px] sm:text-[10px] font-mono tracking-widest text-neutral-400 uppercase block">
+                            <span className="text-[8px] sm:text-[10px] font-mono tracking-widest text-neutral-400 uppercase block">
                               AN ABHAY SONI PRODUCTION • {book.year}
                             </span>
                             <div className="w-8 h-[1px] bg-white/40" />
@@ -197,30 +285,30 @@ export function ProjectsSection() {
 
                           {/* Center Cover Art & Title */}
                           <div className="relative z-10 my-auto text-center py-4">
-                            <span className="text-2xl sm:text-3xl mb-2 block">{book.spineArt}</span>
-                            <h3 className="text-xl sm:text-2xl md:text-[26px] font-serif font-black tracking-tight text-white uppercase leading-tight drop-shadow-md">
-                              {book.title}
+                            <span className="text-xl sm:text-3xl mb-2 block">{book.spineArt}</span>
+                            <h3 className="text-lg sm:text-2xl md:text-[25px] font-serif font-black tracking-tight text-white uppercase leading-tight drop-shadow-md">
+                              {book.coverTitle || book.title}
                             </h3>
-                            <span className="text-[10px] sm:text-[11px] font-mono tracking-widest text-emerald-400 mt-2 inline-block font-semibold">
+                            <span className="text-[9px] sm:text-[11px] font-mono tracking-widest text-emerald-400 mt-2 inline-block font-semibold">
                               {book.subtitle}
                             </span>
                           </div>
 
                           {/* Cover Footer & Vintage Tape Badge */}
                           <div className="relative z-10 flex items-center justify-between pt-3 border-t border-white/20">
-                            <span className="text-[9px] font-mono text-neutral-300">
+                            <span className="text-[8px] sm:text-[9px] font-mono text-neutral-300 truncate max-w-[100px] sm:max-w-none">
                               {book.badge}
                             </span>
-                            <div className="flex items-center gap-1.5 bg-white/10 px-2 py-0.5 rounded-xs border border-white/20">
-                              <span className="text-[8px] font-mono font-bold tracking-widest text-white">NST</span>
-                              <span className="text-[8px] font-mono text-neutral-400">VOL.{idx + 1}</span>
+                            <div className="flex items-center gap-1 sm:gap-1.5 bg-white/10 px-1.5 sm:px-2 py-0.5 rounded-xs border border-white/20 shrink-0">
+                              <span className="text-[7px] sm:text-[8px] font-mono font-bold tracking-widest text-white">NST</span>
+                              <span className="text-[7px] sm:text-[8px] font-mono text-neutral-400">VOL.{idx + 1}</span>
                             </div>
                           </div>
 
                           {/* Inspect Eye Action Button */}
                           <motion.div 
                             whileHover={{ scale: 1.15 }}
-                            className="absolute bottom-5 left-1/2 -translate-x-1/2 w-10 h-10 rounded-full bg-white text-black flex items-center justify-center shadow-xl border border-neutral-300 z-20"
+                            className="absolute bottom-5 left-1/2 -translate-x-1/2 w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-white text-black flex items-center justify-center shadow-xl border border-neutral-300 z-20"
                           >
                             <Eye className="w-4 h-4 text-[#1C2E1E]" />
                           </motion.div>
@@ -241,20 +329,42 @@ export function ProjectsSection() {
 
             {/* Left / Right Arrow Controls */}
             <button
-              onClick={toggleBook}
-              className="absolute left-2 sm:left-8 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-white/90 hover:bg-white border border-[#DDD9CE] shadow-sm flex items-center justify-center text-[#1C2E1E] transition-all cursor-pointer z-30"
-              title="Toggle book"
+              onClick={prevBook}
+              className="absolute left-0 sm:left-3 top-1/2 -translate-y-1/2 w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-white/90 hover:bg-white border border-[#DDD9CE] shadow-sm flex items-center justify-center text-[#1C2E1E] transition-all cursor-pointer z-30"
+              title="Previous project"
+              aria-label="Previous project"
             >
               <ArrowLeft className="w-4 h-4" />
             </button>
 
             <button
-              onClick={toggleBook}
-              className="absolute right-2 sm:right-8 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-white/90 hover:bg-white border border-[#DDD9CE] shadow-sm flex items-center justify-center text-[#1C2E1E] transition-all cursor-pointer z-30"
-              title="Toggle book"
+              onClick={nextBook}
+              className="absolute right-0 sm:right-3 top-1/2 -translate-y-1/2 w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-white/90 hover:bg-white border border-[#DDD9CE] shadow-sm flex items-center justify-center text-[#1C2E1E] transition-all cursor-pointer z-30"
+              title="Next project"
+              aria-label="Next project"
             >
               <ArrowRight className="w-4 h-4" />
             </button>
+          </div>
+
+          {/* Quick Shelf Selector Pills */}
+          <div className="flex flex-wrap items-center justify-center gap-1.5 sm:gap-2 mt-2 px-2">
+            {books.map((book, idx) => {
+              const active = selectedIndex === idx;
+              return (
+                <button
+                  key={book.id}
+                  onClick={() => setSelectedIndex(idx)}
+                  className={`px-3 py-1 rounded-full text-[11px] font-mono transition-all cursor-pointer border ${
+                    active
+                      ? 'bg-[#1C2E1E] text-white border-[#1C2E1E] shadow-xs'
+                      : 'bg-white/70 text-[#5A5850] border-[#DDD9CE] hover:bg-white hover:text-[#141412]'
+                  }`}
+                >
+                  0{idx + 1} · {book.title}
+                </button>
+              );
+            })}
           </div>
 
           {/* Bottom Title & Details */}

@@ -89,22 +89,6 @@ Designed with tactile motion, high-contrast typography, and smooth ombre gradien
 
 ---
 
-## Local Development
-
-```bash
-# 1. Clone the repository
-git clone https://github.com/abhi-og/abhay-soni-portfolio.git
-cd abhay-soni-portfolio
-
-# 2. Install dependencies
-npm install
-
-# 3. Start the Vite development server
-npm run dev
-```
-
-Open **http://localhost:5173** in your browser.
-
 ### Production Build & Preview
 
 ```bash

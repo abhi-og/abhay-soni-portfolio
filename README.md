@@ -89,18 +89,6 @@ Designed with tactile motion, high-contrast typography, and smooth ombre gradien
 
 ---
 
-### Production Build & Preview
-
-```bash
-# Build static assets into ./dist
-npm run build
-
-# Preview the production bundle locally
-npm run preview
-```
-
----
-
 ## Author
 
 **Abhay Soni**  

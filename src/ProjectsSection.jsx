@@ -37,30 +37,6 @@ export function ProjectsSection() {
       primaryBtnText: "View on GitHub"
     },
     {
-      id: "jee-tracker",
-      title: "JEE Daily Sheet",
-      coverTitle: "JEE Daily Sheet",
-      subtitle: "PROGRESS TRACKER",
-      fullTitle: "JEE Daily Sheet — Progress Tracker",
-      year: "2026",
-      badge: "Web App • Study System",
-      subBadge: "Dual-Role Dashboard",
-      spineArt: "🎯",
-      coverImage: "https://images.unsplash.com/photo-1434030216411-0b793f4b4173?auto=format&fit=crop&w=1200&q=80",
-      tagline: "Dual-role accountability and syllabus tracking for competitive exams.",
-      desc: "A daily preparation and accountability platform engineered for competitive engineering aspirants. Solves the mentor-student visibility gap with synchronized views for PCM chapter checklists, revision tracking, and previous-year question practice logging.",
-      highlights: [
-        { icon: Users, label: "Dual Interface: Student & Parent", note: "Shared real-time visibility without micro-management" },
-        { icon: Layers, label: "PCM Chapter Syllabus Checklist", note: "Categorized tracking across Physics, Chem & Math" },
-        { icon: Clock, label: "Daily Study Hours & PYQ Counts", note: "Quantitative accountability and pace measurement" },
-        { icon: BookOpen, label: "Instant Local Caching & Sync", note: "Zero-latency persistence and fast offline loading" }
-      ],
-      tags: ["HTML5 / JS", "Study System", "Dark Mode UI", "PWA / Web App"],
-      githubUrl: "https://github.com/abhi-og/jee-tracker",
-      liveUrl: "https://abhi-og.github.io/jee-tracker/student-tracker.html",
-      primaryBtnText: "Live Student Tracker"
-    },
-    {
       id: "gazemouse",
       title: "GazeMouse",
       coverTitle: "GazeMouse",
